@@ -1,0 +1,183 @@
+<section class="cover">
+  <div class="eyebrow">EVEglyphDesign &middot; Sponsorship Profile &middot; Revision 2</div>
+  <h1>The Johnson County Twin</h1>
+  <div class="subtitle">Mirror, Movement, Reconstitution &mdash; a two-stage hardware profile against a $20,000 sponsorship</div>
+  <div class="cover-meta">
+    <div><span>Prepared for</span> Jeff Eden, local sponsor candidate</div>
+    <div><span>Prepared by</span> Dany Th&eacute;riault, EVEglyphDesign</div>
+    <div><span>Document</span> EgD-JCT-HW-001, Revision 2</div>
+    <div><span>Supersedes</span> Revision 1 &mdash; movement filter only, no mirror, no reconstitution</div>
+    <div><span>Governing canon</span> EgD-BOOT-001 &middot; Safety first, betterment second</div>
+  </div>
+  <p class="cover-lede">Hold everything public before anyone asks for it. Show movement without showing people. Rebuild the places themselves so a resident can walk into a business, ask a question out loud, and reserve a seat. One box, one county, three layers.</p>
+</section>
+
+<section>
+  <h2>What changed from Revision 1</h2>
+  <p>Revision 1 scoped a single instrument: an anonymised movement filter over existing cameras, six cameras on one corridor, $5,338. It was correct and too small. Two additions change the hardware verdict materially, and both are recorded here rather than quietly absorbed.</p>
+  <table class="chg">
+    <thead><tr><th>Addition</th><th>What it forces</th></tr></thead>
+    <tbody>
+      <tr><td><strong>The full public mirror.</strong> Every dataset a citizen could lawfully obtain is held locally first, so a request is never a scramble &mdash; the answer is already on disk</td><td>Bulk storage becomes a first-class line item in a market where high-capacity drives are up roughly 46&ndash;50% since September 2025</td></tr>
+      <tr><td><strong>Volumetric reconstitution.</strong> A business walks its own space with a camera and the space is rebuilt inside the twin, navigable by voice, with seats, availability, and menus</td><td>Reverses Revision 1's refusal of a large-memory machine. Reconstruction is the one genuinely GPU- and RAM-bound workload in the project</td></tr>
+    </tbody>
+  </table>
+  <div class="callout warn">
+    <strong>The Revision 1 call that was wrong, and why.</strong> Revision 1 refused a large-memory box on the grounds that nothing in the twin needed one. That held for detection and tracking, which are small vision models. It does not hold for 3D Gaussian splatting. Reference 3DGS wants 24GB of VRAM for paper-quality training, and city-scale scenes exceed a single consumer card outright &mdash; a 24GB card tops out near 15&ndash;20 million Gaussians. The ASPLOS&nbsp;2026 CLM work is the specific reason the verdict flips: by offloading state to host memory, a single RTX&nbsp;4090 <em>with a large CPU memory pool</em> trained 102 million Gaussians and reconstructed a 25.3&nbsp;km&sup2; city. That is the machine this project needs, and it is a CUDA card paired with 128GB of system RAM &mdash; not a unified-memory box without CUDA.
+  </div>
+</section>
+
+<section>
+  <h2>Layer one &mdash; The Mirror, and the &ldquo;we already have it&rdquo; posture</h2>
+  <p>The strategic point of holding first is not storage. It is posture. When a dataset is already held, indexed, and recounted from the files on disk, an upstream takedown, a fee wall, or a quiet schema change stops being an emergency and becomes a footnote. The correct answer to any objection about access is that the record is already here, complete, provenanced, and public.</p>
+  <p>This does not start from zero. The ARK Midwest Watch holdings already carry <strong>2,756,484 held records</strong> against a corrected baseline, with 89 partial layers named as partial rather than collapsed into a generic failure count, and an unsigned KORA request covering fourteen Johnson County AIMS datasets and seven administrative records awaiting a fee estimate. The mirror is an expansion of a working catalogue, not a new build.</p>
+  <h3>The boundary that keeps the promise intact</h3>
+  <table class="arch">
+    <thead><tr><th>Class</th><th>Treatment</th></tr></thead>
+    <tbody>
+      <tr><td>Public non-person datasets &mdash; parcels, zoning, permits, AIMS layers, budgets, contracts, minutes, inspections</td><td><strong>Mirrored in full.</strong> Held on disk, indexed, provenance preserved, recounted locally</td></tr>
+      <tr><td>Person-level records</td><td><strong>Indexed as existing, never requested and never mirrored.</strong> Conditions, never people</td></tr>
+      <tr><td>Civic camera video</td><td><strong>Never mirrored.</strong> Filtered to anonymous movement in place; stamped on a beacon; retrievable from its owner only on subpoena</td></tr>
+      <tr><td>Business interiors and public-facing space</td><td><strong>Reconstituted with the owner's consent</strong>, by the owner's own walkthrough. Their capture, their space, their menu</td></tr>
+    </tbody>
+  </table>
+  <p>That boundary is what makes the aggressive posture defensible. &ldquo;We already have it&rdquo; is a strong position precisely because what is held is only ever what a citizen was already entitled to hold.</p>
+</section>
+
+<section>
+  <h2>Layer two &mdash; Movement, and the concentric safety beacon</h2>
+  <p>Video enters the filter on the device that owns it and never leaves. What leaves is an anonymous vector: a point, a heading, a speed, a mode. No face, no clothing, no gait signature, no re-identification key across cameras. Because the output carries nothing descriptive, the aggregate is publishable, and every resident sees the same live movement field the county sees. It is live, and it is not a video feed.</p>
+  <table class="zones">
+    <thead><tr><th>Zone</th><th>Reach</th><th>Who is raised</th><th>Camera effect</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Z1 &mdash; Immediate</strong></td><td>Same block, roughly 100 m</td><td>Opted-in residents on the block and the resident's own trusted contacts</td><td>Stamping begins on cameras in Z1</td></tr>
+      <tr><td><strong>Z2 &mdash; Neighbourhood</strong></td><td>Roughly 500 m</td><td>Z1 plus neighbourhood app holders</td><td>Stamping extends to Z2</td></tr>
+      <tr><td><strong>Z3 &mdash; District</strong></td><td>Roughly 2 km</td><td>Z1 and Z2 plus district-wide holders</td><td>Stamping extends to Z3; ledger flags a district event</td></tr>
+    </tbody>
+  </table>
+  <p>A resident sets a spoken phrase of their own choosing, matched on their own phone &mdash; no audio transmitted, none stored. When it fires it raises a beacon at whichever zone that resident has chosen for how safe they feel where they are. The beacon opens no camera. It causes every camera inside the active zone to <strong>digitally stamp</strong> its own footage in place: content hash, timestamp, camera identifier, beacon reference, committed to an append-only ledger.</p>
+  <div class="callout">
+    <strong>The governing asymmetry.</strong> The evidence pointer is public and permanent. The evidence itself stays with whoever owns the camera and is reachable only against a subpoena naming the stamp. No centralised video pool exists to be leaked, sold, or subpoenaed wholesale. No beacon and no aggregate condition notifies a police department by itself.
+  </div>
+</section>
+
+<section>
+  <h2>Layer three &mdash; Reconstitution, and the business twin</h2>
+  <p>A business owner walks their own space with a capture kit and films every square inch. The footage is reconstructed into a navigable volumetric scene inside the twin world &mdash; not a floor plan, the actual place. From there the twin carries what the business chooses to publish: where people are seated, which seats are free, what is reservable, and the menu.</p>
+  <p>The interface is spoken. A resident opens the district, says where they want to go, and moves through it &mdash; no buttons, no menus to hunt, no account. Voice matching and any personal state stay on the resident's device. Yes to a food menu: it is structured data the business owns and edits, presented inside the space it belongs to, deep-linked back to whatever ordering platform the business already uses.</p>
+  <h3>Unit economics, which is the whole business case</h3>
+  <table class="bom envelope">
+    <tbody>
+      <tr><td>Marginal cost of one filtered camera, no recurring platform fee</td><td>~$260</td></tr>
+      <tr><td>Marginal cost of one business reconstituted &mdash; one walkthrough on a shared kit</td><td>~$0 in hardware</td></tr>
+      <tr><td>Capture kit, reusable across every business in the district</td><td>$1,300</td></tr>
+      <tr><td>Recurring platform fee charged to a local business</td><td>none</td></tr>
+    </tbody>
+  </table>
+  <p>The twin takes no revenue from the local integrator, the local alarm company, or the local installer &mdash; the filter is one more line they can sell and fit. The money displaced is the <strong>global platform rebilling layer</strong>: the monthly cloud-video, analytics, reservation, and listing subscriptions that leave the county entirely and return nothing. That is the only line item under attack and it is not owned by anyone local.</p>
+  <h3>Where it grows fastest</h3>
+  <p>Independents adopt one at a time. National chains adopt by template. Prove the filter, the reconstitution, and the voice-driven service twin under <em>one franchisee</em>, in one district, at about $260 per camera and one walkthrough per site, and the chain has a repeatable installation rather than a pilot &mdash; which is exactly the path the Peterbilt dealer work is expected to travel across Tim's 20-Group franchise network. The county twin is the civic proof; the franchise network is the distribution.</p>
+</section>
+
+<section>
+  <h2>Stage 1 &mdash; The Mirror plus one proven corridor</h2>
+  <p>Scope: the full public mirror standing and publicly searchable; the KORA lane signed and filed; six cameras filtered on one Lenexa corridor with the movement map live in public; the three-zone beacon working end to end; the stamp ledger producing records a lawyer can read. Target: ten weeks from hardware landing.</p>
+  <table class="bom">
+    <thead><tr><th>Item</th><th>Qty</th><th>Unit</th><th>Line</th><th>Note</th></tr></thead>
+    <tbody>
+      <tr><td>Mirror storage &mdash; 20TB enterprise nearline, mirrored pairs, 40TB usable</td><td>4</td><td>$290</td><td>$1,160</td><td>Was $180&ndash;220 in early 2025; now $250&ndash;320</td></tr>
+      <tr><td>Ingest and index host &mdash; 32GB mini PC plus direct-attach enclosure</td><td>1</td><td>$1,809</td><td>$1,809</td><td>Serves mirror, aggregation, and stamp ledger</td></tr>
+      <tr><td>Offline cold rotation &mdash; 20TB, rotated off-site</td><td>2</td><td>$290</td><td>$580</td><td>A mirror with no off-site copy is not held</td></tr>
+      <tr><td>Filter node &mdash; Raspberry Pi 5 8GB, AI HAT+ 26 TOPS, case, PSU, storage</td><td>6</td><td>$260</td><td>$1,560</td><td>AI HAT+ at 26 TOPS is $120</td></tr>
+      <tr><td>Multi-stream bench &mdash; Jetson Orin Nano Super, 67 TOPS</td><td>1</td><td>$399</td><td>$399</td><td>Was $249; NVIDIA raised devkit pricing 22 July 2026</td></tr>
+      <tr><td>Network, power, enclosure &mdash; PoE switch, runs, LTE failover, UPS, housings</td><td>1</td><td>$1,000</td><td>$1,000</td><td></td></tr>
+      <tr><td>Records lane &mdash; KORA fees, hosting, legal review of the subpoena path</td><td>1</td><td>$1,500</td><td>$1,500</td><td>Fee estimate requested before chargeable work</td></tr>
+      <tr class="total"><td colspan="3">Stage 1</td><td>$8,008</td><td></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>Stage 2 &mdash; Reconstitution engine and district scale</h2>
+  <p>Scope: the reconstruction machine standing; two capture kits in the field; the first reconstituted businesses live and voice-navigable with seating and menus; the district filtered to thirty cameras with three zone gateways. Stage 2 starts only once Stage 1 is visible in public.</p>
+  <table class="bom">
+    <thead><tr><th>Item</th><th>Qty</th><th>Unit</th><th>Line</th><th>Note</th></tr></thead>
+    <tbody>
+      <tr><td>Reconstruction GPU &mdash; 24GB CUDA card, refurbished or used channel</td><td>1</td><td>$2,100</td><td>$2,100</td><td>The CLM 102M-Gaussian, 25 km&sup2; configuration</td></tr>
+      <tr><td>Reconstruction host &mdash; 128GB DDR5, NVMe scratch, PSU, chassis</td><td>1</td><td>$1,900</td><td>$1,900</td><td>Host memory is what breaks the VRAM ceiling</td></tr>
+      <tr><td>Capture kit &mdash; camera, wide optic, gimbal, lighting, tripod, calibration target</td><td>2</td><td>$1,300</td><td>$2,600</td><td>Shared across every business in the district</td></tr>
+      <tr><td>Capture working storage &mdash; 20TB</td><td>2</td><td>$290</td><td>$580</td><td>Raw walkthrough footage before reconstruction</td></tr>
+      <tr><td>Filter nodes &mdash; district expansion to thirty cameras</td><td>24</td><td>$260</td><td>$6,240</td><td>The lever, if the envelope has to hold</td></tr>
+      <tr><td>Zone gateways &mdash; beacon relay, BLE and LoRa, three zones</td><td>3</td><td>$300</td><td>$900</td><td>Beacon reaches residents without cell coverage</td></tr>
+      <tr class="total"><td colspan="3">Stage 2</td><td>$14,320</td><td></td></tr>
+    </tbody>
+  </table>
+  <h3>The $20,000 envelope, honestly</h3>
+  <table class="bom envelope">
+    <tbody>
+      <tr><td>Stage 1 &mdash; mirror plus proven corridor</td><td>$8,008</td></tr>
+      <tr><td>Stage 2 &mdash; reconstitution engine plus district scale</td><td>$14,320</td></tr>
+      <tr class="total"><td>Both stages as scoped</td><td>$22,328</td></tr>
+      <tr><td>Sponsorship</td><td>$20,000</td></tr>
+      <tr class="total"><td>Over</td><td>$2,328</td></tr>
+    </tbody>
+  </table>
+  <p>The full scope does not fit, and it should not be made to fit by shaving estimates. There is exactly one clean lever: take the district from thirty filtered cameras to twenty-one. That removes nine nodes at $260, or $2,340, and lands the programme at <strong>$19,988</strong> with every capability intact &mdash; the mirror complete, the beacon complete, the reconstitution engine complete, and nine cameras deferred to the opt-in surface, where building owners add them at $260 each on their own hardware anyway.</p>
+</section>
+
+<section>
+  <h2>Market conditions, stated plainly</h2>
+  <div class="callout">
+    <strong>The cheaper alternative on the reconstruction engine.</strong> Reconstruction is bursty: heavy for a few hours per capture, idle otherwise. Renting cloud GPU per capture avoids $4,000 of hardware and is the right call for the first three or four businesses. It stops being the right call the moment the walkthroughs become continuous, because the footage is the business's own interior and repeatedly shipping it to a rented machine contradicts the entire posture of holding locally. Recommendation: burst to cloud for the first captures, buy the machine when the queue justifies it, and hold the $4,000 as the trigger point rather than a day-one purchase.
+  </div>
+  <p>Every price here is a July 2026 street price and the market is moving against buyers on all three components this project needs.</p>
+  <ul>
+    <li><strong>Storage.</strong> High-capacity drives are up roughly 46&ndash;50% since September 2025. A 24TB consumer drive went from about $340 to about $500; a 20TB NAS drive from about $299 to $419 or more. Western Digital's CEO confirmed the company is &ldquo;pretty much sold out for calendar 2026&rdquo;, and Seagate has told customers it can fill only 50&ndash;66% of near-term requirements. Enterprise SSD in the 30TB class went from roughly $3,062 to roughly $11,000.</li>
+    <li><strong>GPU.</strong> The RTX 5090 launched at $1,999 MSRP and trades between roughly $2,700 and $4,300 depending on channel, with listings past $5,000. Memory is now more than 80% of a GPU's bill of materials. This is why the profile specifies a 24GB card from the used or refurbished channel plus host memory, rather than the flagship.</li>
+    <li><strong>Edge modules.</strong> NVIDIA raised Jetson devkit and module pricing by up to 101% on 22 July 2026.</li>
+  </ul>
+  <p>The two-stage split is the hedge. Stage 1 commits about $8,000 against components whose prices are known today. Stage 2 is re-priced at the moment it is authorised rather than guessed at now, and the reconstruction machine is explicitly a trigger-point purchase rather than a day-one one.</p>
+</section>
+
+<section>
+  <h2>What the sponsor is being asked for</h2>
+  <table class="ask">
+    <thead><tr><th>The ask</th><th>The return</th></tr></thead>
+    <tbody>
+      <tr><td>$8,008 to authorise Stage 1, released against the bill of materials</td><td>The full Johnson County public mirror standing and searchable, the KORA lane filed, one corridor filtered with a live public movement map, and a working three-zone beacon with a readable stamp ledger &mdash; in ten weeks</td></tr>
+      <tr><td>A decision on Stage 2 after Stage 1 is visible in public, at $11,980 with the nine-camera deferral or $14,320 at full scope</td><td>Reconstituted, voice-navigable businesses with seating and menus, and the district filtered</td></tr>
+      <tr><td>Introductions on the commercial side, and one franchisee willing to be first</td><td>First position on the district opt-in lane and on the chain template that follows it</td></tr>
+    </tbody>
+  </table>
+  <h3>Governance conditions carried into this build</h3>
+  <ul>
+    <li><strong>Conditions, never people.</strong> No person-level record is created, requested, or mirrored.</li>
+    <li><strong>Hold rather than merely link.</strong> Reachable public datasets are stored and recounted from disk so an upstream shutdown cannot erase the evidence surface.</li>
+    <li><strong>Provenance before scale.</strong> Source identity is verified before ingest, and corrections are published rather than hidden.</li>
+    <li><strong>No automatic escalation.</strong> No aggregate signal and no beacon notifies a police department by itself.</li>
+    <li><strong>Subpoena-only retrieval.</strong> A stamp proves footage existed; only a subpoena naming it reaches the footage, from the camera's owner.</li>
+    <li><strong>On-device by default.</strong> Voice matching, phrase, location, and personal state stay on the resident's phone and are one-click deletable.</li>
+    <li><strong>Consent-based reconstitution.</strong> A space is rebuilt only from a walkthrough its owner chose to make, and the owner can withdraw it.</li>
+    <li><strong>No account, no exit cost.</strong> The surface holds nothing hostage when a resident or a business leaves.</li>
+    <li><strong>Federation by fork.</strong> Another Johnson County city governs its own territory by forking the repository, not by joining a network we administer.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Sources and provenance</h2>
+  <ul class="sources">
+    <li>3DGS reference hardware requirement, 24GB VRAM for paper-quality training &mdash; <a href="https://github.com/graphdeco-inria/gaussian-splatting">INRIA GRAPHDECO reference implementation</a></li>
+    <li>City-scale reconstruction, 102M Gaussians and 25.3 km&sup2; on one 24GB card with host-memory offload &mdash; <a href="https://cs.nyu.edu/~apanda/assets/papers/asplos26-cvm.pdf">CLM, ASPLOS 2026 (NYU)</a></li>
+    <li>Per-scene VRAM ladder, from 8GB interiors to 80GB multi-camera datasets &mdash; <a href="https://www.spheron.network/blog/deploy-3d-gaussian-splatting-gpu-cloud/">Spheron, 3DGS on GPU cloud</a></li>
+    <li>Training-time reduction on current hardware, 163 s average on an RTX 5090 &mdash; <a href="https://openaccess.thecvf.com/content/CVPR2026/papers/Hahlbohm_Faster-GS_Analyzing_and_Improving_Gaussian_Splatting_Optimization_CVPR_2026_paper.pdf">Faster-GS, CVPR 2026</a></li>
+    <li>RTX 5090 street pricing, $2,999 to $4,329 with listings above $5,000 &mdash; <a href="https://www.techtimes.com/articles/320169/20260711/gpu-memory-crisis-prices-rtx-5090-above-4300-nvidia-offers-paper-cards.htm">Tech Times</a> and <a href="https://gpupoet.com/gpu/learn/price/july-2026/nvidia-geforce-rtx-5090">GPU Poet, July 2026</a></li>
+    <li>Storage prices up 46&ndash;50% since September 2025; 20TB NAS from $299 to $419+ &mdash; <a href="https://www.pcmag.com/news/memory-shortage-now-wreaking-havoc-on-hard-drive-prices-too">PCMag</a> and <a href="https://wildfiredata.com.au/blog/hard-drive-shortage-2026/">Wildfire Data</a></li>
+    <li>Western Digital sold out for calendar 2026; Seagate filling 50&ndash;66% of requirements &mdash; <a href="https://www.drivevault.io/blog/hard-drive-price-surge-2026.html">DriveVault</a></li>
+    <li>Enterprise nearline 20TB now $250&ndash;320 per unit, up 35&ndash;45% &mdash; <a href="https://datacenterdisk.com/news/us-tariffs-hard-drive-ssd-prices-2026">DatacenterDisk</a></li>
+    <li>Jetson devkit and module price increases up to 101%, 22 July 2026 &mdash; <a href="https://www.cnx-software.com/2026/07/22/nvidia-increases-the-price-of-jetson-modules-and-devkits-by-up-to-101/">CNX Software</a></li>
+    <li>Raspberry Pi AI HAT+ at 26 TOPS for $120 &mdash; <a href="https://forums.raspberrypi.com/viewtopic.php?t=390753">Raspberry Pi Forums</a>; module specification &mdash; <a href="https://hailo.ai/products/ai-accelerators/hailo-8-m2-ai-acceleration-module/">Hailo</a></li>
+    <li>Held-record baseline of 2,756,484, 89 partial layers, and the unsigned KORA request for fourteen AIMS datasets and seven administrative records &mdash; <a href="https://github.com/EVEglyphDesign/ark-midwest-watch">ARK Midwest Watch</a></li>
+    <li>Governance ordering, no automatic escalation, on-device safety, federation by fork &mdash; <a href="https://github.com/EVEglyphDesign/lenexa-city-center-commons">Lenexa City Center Commons</a></li>
+    <li>Spend control and the cheapest-source-first ladder governing this document &mdash; <a href="https://eveglyphdesign.github.io/eve-glyph-boot-contract/">Executive Boot Contract EgD-BOOT-001</a></li>
+  </ul>
+</section>
